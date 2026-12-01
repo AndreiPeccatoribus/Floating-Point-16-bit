@@ -70,9 +70,9 @@ module float_16_adder (
 	
 	assign res_sign = (~b_is_bigger & a[15]) | (b_is_bigger & b[15]); 
 	assign mnt_1 = ({11{~b_is_bigger}} & {1'b1, a[9:0]}) | ({11{b_is_bigger}} & {1'b1, b[9:0]});  
-	assign mnt_2 = {11{do_subtract} & ~mnt_small_shifted} | {11{~do_subtract} & mnt_small_shifted};
+	assign mnt_2 = ({11{do_subtract}} & ~mnt_small_shifted) | ({11{~do_subtract}} & mnt_small_shifted);
 	
-	mantissa_adder addreman ( 	// сумматор мантисс 
+	mantissa_adder addreman_11 ( 	// сумматор мантисс 
 		.mantissa_1(mnt_1),
 		.mantissa_2(mnt_2),
 		.c_in(do_subtract),
@@ -233,7 +233,7 @@ module mantissa_adder (
 	logic [3:0] global_propagation;
 	logic [3:0] global_generation;
 	logic [3:0] c_transient_bits;
-	lookahead_adders_conductor adders_conductor (
+	lookahead_adders_conductor adders_conductor_1 (
 		.g_P(global_propagation),
 		.g_G(global_generation),
 		.c_in(c_in),
@@ -358,7 +358,7 @@ module normalizer (
 		normalized_number = 10'd0;
 		target_exponent = basic_exponent;
 		N = 1'b0;
-		shift_left_amt = 4'd0;
+		//shift_left_amt = 4'd0;
 		shifted_full = 12'd0;
 		exact_position = 4'd0;
 		positioner = 3'd0;
